@@ -7,7 +7,7 @@
 -- hide out of combat (Blizzard rule): a switch flipped in combat is saved and
 -- applied when combat ends, and the setting says so.
 --
--- Storage: ForeverRogueCharDB.features[key] = true|false (per character).
+-- Storage: RipsAddonCharDB.features[key] = true|false (per character).
 local _, ns = ...
 
 local F = {}
@@ -43,7 +43,7 @@ F.LIST = {
     { key = "bagHighlight", group = "Gear", label = "Upgrade glow in bags",
         desc = "A glow and arrow on bag items that beat what you wear, and a short note when one lands in your bags." },
     { key = "minimap", group = "Window", label = "Minimap button",
-        desc = "Opens the window. /frogue always works." },
+        desc = "Opens the window. /rip always works." },
 }
 F.BY_KEY = {}
 for _, d in ipairs(F.LIST) do F.BY_KEY[d.key] = d end

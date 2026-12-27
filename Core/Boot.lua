@@ -145,7 +145,7 @@ local function OnLogin()
             ns.FOREVER_PROJECT_ID, tostring(WOW_PROJECT_ID)))
         return
     end
-    ForeverRogueDB, ForeverRogueCharDB = ns.DB.Init(ForeverRogueDB, ForeverRogueCharDB)
+    RipsAddonDB, RipsAddonCharDB = ns.DB.Init(RipsAddonDB, RipsAddonCharDB)
     local _, class = UnitClass("player")
     ns.isRogue = (class == "ROGUE")
     local On = ns.Features.On
@@ -172,9 +172,9 @@ local function OnLogin()
         C_Timer.After(3, function()
             local lvl = UnitLevel("player") or 1
             if lvl < 10 then
-                ns.Print(("Welcome! Talents start at level 10. Pick Assassination, Combat or Subtlety any time; for leveling the plan is %s, then dual spec at 40: Combat + Subtlety. (/frogue)"):format(ns.RECOMMENDED_LEVELING_SPEC))
+                ns.Print(("Welcome! Talents start at level 10. Pick Assassination, Combat or Subtlety any time; for leveling the plan is %s, then dual spec at 40: Combat + Subtlety. (/rip)"):format(ns.RECOMMENDED_LEVELING_SPEC))
             else
-                ns.Print("Welcome! Pick Assassination, Combat or Subtlety so poison picks, the HUD and gear tips fit. (/frogue)")
+                ns.Print("Welcome! Pick Assassination, Combat or Subtlety so poison picks, the HUD and gear tips fit. (/rip)")
             end
             ns.UI.ShowPicker()
         end)
@@ -358,11 +358,11 @@ local function Slash(msg)
     elseif tabs[cmd] then
         ns.UI.Open(tabs[cmd])
     else
-        ns.Print("/frogue [home|poisons|pockets|settings] · also: log targets boxes locks reagents features reminders quests sources about")
-        ns.Print("/frogue spec [ass|combat|sub] · /frogue profile [A|B] · /frogue hud · /frogue reset-hud · /frogue remind · /frogue bar [reset|debug] · /frogue pins [on|off]")
+        ns.Print("/rip [home|poisons|pockets|settings] · also: log targets boxes locks reagents features reminders quests sources about")
+        ns.Print("/rip spec [ass|combat|sub] · /rip profile [A|B] · /rip hud · /rip reset-hud · /rip remind · /rip bar [reset|debug] · /rip pins [on|off]")
     end
 end
 
--- Tim's decision: one slash command, /frogue.
-SLASH_FOREVERROGUE1 = "/frogue"
-SlashCmdList.FOREVERROGUE = Slash
+-- Tim's decision: one slash command, /rip.
+SLASH_RIPSADDON1 = "/rip"
+SlashCmdList.RIPSADDON = Slash

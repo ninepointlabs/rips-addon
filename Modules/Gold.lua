@@ -44,7 +44,7 @@ end
 -- sell price from GetItemInfo. Returns copper, label ("AH (Auctionator)" or
 -- "Vendor") or nil when neither is known yet.
 ----------------------------------------------------------------------------
-Gold.CALLER_ID = "Forever Rogue"
+Gold.CALLER_ID = "Rip's Addon"
 
 function Gold.AuctionatorLoaded()
     if not (C_AddOns and C_AddOns.IsAddOnLoaded) then return false end

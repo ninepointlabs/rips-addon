@@ -8,7 +8,7 @@
 -- Weights are DERIVED, not simulated: the research gives each spec an ordered
 -- stat priority (Data/Gear.lua -> StatPriority). Rank r of n gets weight
 -- (n - r + 1) / n. Percent stats (hit/crit) are multiplied by
--- ForeverRogueDB.percentScale (default 10 points per 1%), which is an addon
+-- RipsAddonDB.percentScale (default 10 points per 1%), which is an addon
 -- assumption and is flagged as such wherever a score is shown. Users can
 -- override any weight per profile.
 local _, ns = ...

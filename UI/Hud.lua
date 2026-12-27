@@ -29,7 +29,7 @@ end
 
 local function build()
     if hud then return hud end
-    hud = CreateFrame("Frame", "ForeverRogueHud", UIParent, "BackdropTemplate")
+    hud = CreateFrame("Frame", "RipsAddonHud", UIParent, "BackdropTemplate")
     hud:SetSize(236, 112)
     hud:SetFrameStrata("MEDIUM")
     UI.Backdrop(hud, { 0.05, 0.05, 0.07, 0.82 }, UI.C.border)

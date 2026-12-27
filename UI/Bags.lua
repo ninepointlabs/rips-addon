@@ -23,7 +23,7 @@ function Bags.Check(link)
 end
 
 local function overlay(button)
-    local existing = rawget(button, "ForeverRogueUpgrade")
+    local existing = rawget(button, "RipsAddonUpgrade")
     if existing then return existing end
     local o = CreateFrame("Frame", nil, button)
     o:SetAllPoints()
@@ -39,7 +39,7 @@ local function overlay(button)
     o.arrow:SetTexture("Interface\\Buttons\\UI-MicroStream-Yellow")
     o.arrow:SetRotation(math.pi) -- point up
     o:Hide()
-    button.ForeverRogueUpgrade = o
+    button.RipsAddonUpgrade = o
     return o
 end
 
@@ -64,8 +64,8 @@ function Bags.UpdateButton(button)
         o.glow:SetVertexColor(0.25, 1, 0.35, 0.9)
         o.arrow:SetVertexColor(a[1], a[2], a[3])
         o:Show()
-    elseif rawget(button, "ForeverRogueUpgrade") then
-        rawget(button, "ForeverRogueUpgrade"):Hide()
+    elseif rawget(button, "RipsAddonUpgrade") then
+        rawget(button, "RipsAddonUpgrade"):Hide()
     end
 end
 

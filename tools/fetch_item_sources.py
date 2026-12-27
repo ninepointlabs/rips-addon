@@ -32,7 +32,7 @@ DATA = ROOT / "research" / "data.json"
 OUT = ROOT / "research" / "item_sources.json"
 ITEM_URL = "https://db.icy-veins.com/wow-forever/items/{}"
 QUEST_URL = "https://db.icy-veins.com/wow-forever/quests/{}"
-UA = "ForeverRogue-DataBuild/0.1"
+UA = "RipsAddon-DataBuild/0.1"
 DELAY = 1.0
 SECTIONS = {"Dropped By", "Crafted With", "Reward From Quests", "Sold By", "Contained In", "Same Appearance",
             "Patch History", "Used to Craft", "Item Effects", "Base Stats", "Requirements", "Weapon Stats"}

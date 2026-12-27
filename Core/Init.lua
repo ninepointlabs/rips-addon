@@ -1,8 +1,8 @@
--- Forever Rogue: namespace, client guard, tiny event bus.
+-- Rip's Addon: namespace, client guard, tiny event bus.
 local ADDON, ns = ...
 
 ns.ADDON = ADDON
-ns.TITLE = "Forever Rogue"
+ns.TITLE = "Rip's Addon"
 ns.VERSION = (C_AddOns and C_AddOns.GetAddOnMetadata and C_AddOns.GetAddOnMetadata(ADDON, "Version")) or "dev"
 
 -- Forever only. WOW_PROJECT_CAMELOT (= 18) is the Forever project id per the
@@ -26,7 +26,7 @@ function ns.Fire(event, ...)
 end
 
 function ns.Print(msg)
-    print("|cfffff569Forever Rogue|r: " .. tostring(msg))
+    print("|cfffff569Rip's Addon|r: " .. tostring(msg))
 end
 
 function ns.Debug(msg)

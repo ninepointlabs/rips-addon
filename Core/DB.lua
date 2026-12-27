@@ -1,7 +1,7 @@
 -- SavedVariables and the dual-spec-ready profile model.
 --
--- ForeverRogueDB      (account)        minimap position, tooltip/bag options
--- ForeverRogueCharDB  (per character)  feature switches, two spec profiles A/B + active
+-- RipsAddonDB         (account)        minimap position, tooltip/bag options
+-- RipsAddonCharDB     (per character)  feature switches, two spec profiles A/B + active
 --                                      pointer, reminders, the Pick Pocket log and totals,
 --                                      boxes opened, lockpicking history, bar positions
 --
@@ -93,7 +93,7 @@ DB.charDefaults = {
     poisonMH = { enabled = true, key = nil, override = nil }, -- override: poison base name pinned by the player
     poisonOH = { enabled = true, key = nil, override = nil },
     -- Pickpocket spots on the minimap (UI/MinimapPins.lua): researched spots with
-    -- sourced coordinates and your own logged spots. /frogue pins.
+    -- sourced coordinates and your own logged spots. /rip pins.
     pocketPins = { research = true, mine = true },
     rogueBar = { point = nil },
     -- Supplies bar (UI/SuppliesBar.lua): which kinds to show, position.

@@ -11,7 +11,7 @@
 -- Inside instances creature names and GUIDs are secret: the entry is still
 -- recorded as "unknown mob, <zone>" with whatever coin and items we saw.
 --
--- Storage (ForeverRogueCharDB.pockets): a ring buffer of the last N entries
+-- Storage (RipsAddonCharDB.pockets): a ring buffer of the last N entries
 -- (default 2,000; brief default) plus session/day/lifetime totals and per-mob
 -- and per-zone totals that are never trimmed.
 local _, ns = ...

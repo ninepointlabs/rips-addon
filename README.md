@@ -1,4 +1,4 @@
-# Forever Rogue
+# Rip's Addon
 
 What a Rogue uses while playing **World of Warcraft: Forever**: poisons with time and charges, a Rogue bar (Pick Lock
 and poison buttons), a supplies bar (potion, food, bandage, Thistle Tea, stones), a HUD with energy, combo points,
@@ -10,31 +10,31 @@ It's the fifth sibling of [Andric's Addon](https://andricsaddon.myazerothlife.co
 [Tristan's Addon](https://tristans-addon.myazerothlife.com) (Paladin) and
 [Tazu's Addon](https://tazus-addon.myazerothlife.com) (Shaman), from the makers of [My Azeroth Life](https://myazerothlife.com).
 
-> **Status:** [v0.2.0](https://github.com/ninepointlabs/forever-rogue/releases/latest). Trimmed to what a Rogue uses in play; see `research/TRIM-PLAN.md` for what went and why, and `STATUS.md` for the in-game checklist.
+> **Status:** [v0.2.0](https://github.com/ninepointlabs/rips-addon/releases/latest). Trimmed to what a Rogue uses in play; see `research/TRIM-PLAN.md` for what went and why, and `STATUS.md` for the in-game checklist.
 
-- Website (text only for now): files in `docs/`, planned for `forever-rogue.myazerothlife.com` (the domain isn't set up).
+- Website (text only for now): files in `docs/`, planned for `rips-addon.myazerothlife.com` (the domain isn't set up).
 - WoW Forever only (`WOW_PROJECT_ID 18`), Interface `16001`. No Ace3; Blizzard API only. MIT.
 
 ## Install
 
 ### With OmaForge (Linux)
 
-Search for "forever rogue" in OmaForge, or:
+Search for "rip's addon" in OmaForge, or:
 
 ```sh
-omaforge install -c forever github:ninepointlabs/forever-rogue
+omaforge install -c forever github:ninepointlabs/rips-addon
 omaforge update -c forever          # later versions
 ```
 
 ### By hand (any OS)
 
-Download the zip from [GitHub Releases](https://github.com/ninepointlabs/forever-rogue/releases) and unzip it so the folder is
-`World of Warcraft/_forever_/Interface/AddOns/ForeverRogue`. From a checkout, `tools/install-dev.sh <AddOns folder>` copies
-only the files WoW needs. Then `/reload` and `/frogue`.
+Download the zip from [GitHub Releases](https://github.com/ninepointlabs/rips-addon/releases) and unzip it so the folder is
+`World of Warcraft/_forever_/Interface/AddOns/RipsAddon`. From a checkout, `tools/install-dev.sh <AddOns folder>` copies
+only the files WoW needs. Then `/reload` and `/rip`.
 
 ## Getting started
 
-1. Type `/frogue` (the only slash command).
+1. Type `/rip` (the only slash command).
 2. Pick a spec. It sets the suggested poisons, the HUD hint and the gear tips. Under level 10 there are no talents, so
    pick what you plan to level as. The default plan: **level as Combat**, then at 40 dual spec **Combat (A) +
    Subtlety (B)**.
@@ -96,5 +96,5 @@ python3 tools/rogue-changes-poller/tests/test_poller.py
 
 ## License and credits
 
-MIT, Nine Point Labs. Forever Rogue is an unofficial fan project, not affiliated with or endorsed by Blizzard
+MIT, Nine Point Labs. Rip's Addon is an unofficial fan project, not affiliated with or endorsed by Blizzard
 Entertainment. World of Warcraft and Warcraft are trademarks of Blizzard Entertainment, Inc.

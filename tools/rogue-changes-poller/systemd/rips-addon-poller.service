@@ -1,12 +1,12 @@
 # Example user unit (no secrets). Install with the steps in ../README.md.
 # Adjust the paths if your repo or WoW install live elsewhere.
 [Unit]
-Description=Forever Rogue: poll WoW Forever Rogue change feeds
+Description=Rip's Addon: poll WoW Forever Rogue change feeds
 After=network-online.target
 Wants=network-online.target
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/python3 %h/Projects/forever-rogue/tools/rogue-changes-poller/poller.py \
-  --output "%h/Projects/forever-rogue/research/changes/Changes.lua"
+ExecStart=/usr/bin/python3 %h/Projects/rips-addon/tools/rogue-changes-poller/poller.py \
+  --output "%h/Projects/rips-addon/research/changes/Changes.lua"
 Nice=10

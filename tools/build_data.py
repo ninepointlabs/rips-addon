@@ -5,7 +5,7 @@
     python3 tools/build_data.py --check    # exit 1 if Data/*.lua is stale
 
 Inputs:
-    research/data.json   structured Forever Rogue facts (every record carries
+    research/data.json   structured Rip's Addon facts (every record carries
                          source_url + checked; those are kept in the Lua so the
                          addon can cite them in-game)
     content/learn.json   rotation priorities (hand-written, sourced; see

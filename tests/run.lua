@@ -25,7 +25,7 @@ local function textHas(pattern)
     return false
 end
 
-local ns = M.LoadAddon("ForeverRogue_Forever.toc", ".")
+local ns = M.LoadAddon("RipsAddon_Forever.toc", ".")
 
 -- Mark a spell as known by name (by research ID when there is one, else by name).
 local function know(name)
@@ -72,16 +72,16 @@ S.itemInfo[16883] = { name = "Worn Junkbox", sellPrice = 50 }
 local function link(id, name) return ("|cff9d9d9d|Hitem:%d::::::::|h[%s]|h|r"):format(id, name) end
 
 test("toc files match between plain and _Forever", function()
-    local a, b = io.open("ForeverRogue.toc"):read("*a"), io.open("ForeverRogue_Forever.toc"):read("*a")
+    local a, b = io.open("RipsAddon.toc"):read("*a"), io.open("RipsAddon_Forever.toc"):read("*a")
     eq(a, b)
     truthy(a:find("## Interface: 16001", 1, true), "interface")
-    truthy(a:find("## Title: Forever Rogue", 1, true), "title")
+    truthy(a:find("## Title: Rip's Addon", 1, true), "title")
     truthy(a:find("## Version: @project-version@", 1, true), "version token")
     truthy(a:find("## Category: Class", 1, true), "category")
-    truthy(a:find("## AddonCompartmentFunc: ForeverRogue_OnCompartmentClick", 1, true), "compartment")
+    truthy(a:find("## AddonCompartmentFunc: RipsAddon_OnCompartmentClick", 1, true), "compartment")
     truthy(a:find("## OptionalDeps: Auctionator", 1, true), "Auctionator optional dependency")
-    truthy(a:find("## SavedVariables: ForeverRogueDB", 1, true), "saved variables")
-    truthy(a:find("## SavedVariablesPerCharacter: ForeverRogueCharDB", 1, true), "per-character saved variables")
+    truthy(a:find("## SavedVariables: RipsAddonDB", 1, true), "saved variables")
+    truthy(a:find("## SavedVariablesPerCharacter: RipsAddonCharDB", 1, true), "per-character saved variables")
     for line in a:gmatch("[^\n]+") do
         if not line:match("^##") and line:match("%S") then truthy(io.open((line:gsub("\\", "/"))), "missing " .. line) end
     end
@@ -89,7 +89,7 @@ test("toc files match between plain and _Forever", function()
 end)
 
 test("no leftover Shaman/Paladin/Mage/Priest or sister-addon code", function()
-    local toc = io.open("ForeverRogue.toc"):read("*a")
+    local toc = io.open("RipsAddon.toc"):read("*a")
     for line in toc:gmatch("[^\n]+") do
         if not line:match("^##") and line:match("%S") then
             local f = line:gsub("\\", "/")
@@ -136,16 +136,16 @@ end)
 
 -- Login: Rip, level 1 Human, no talents, no spec.
 S.level = 1
-M.Fire("ADDON_LOADED", "ForeverRogue")
+M.Fire("ADDON_LOADED", "RipsAddon")
 M.Fire("PLAYER_LOGIN")
 M.RunTimers()
 
-test("login creates profile A/B with no spec; /frogue is the only slash command", function()
+test("login creates profile A/B with no spec; /rip is the only slash command", function()
     truthy(ns.db and ns.db.char.profiles.A and ns.db.char.profiles.B)
     eq(ns.DB.ActiveSpec(), nil)
-    truthy(SlashCmdList.FOREVERROGUE, "slash")
-    eq(SLASH_FOREVERROGUE1, "/frogue")
-    eq(rawget(_G, "SLASH_FOREVERROGUE2"), nil, "no second slash command")
+    truthy(SlashCmdList.RIPSADDON, "slash")
+    eq(SLASH_RIPSADDON1, "/rip")
+    eq(rawget(_G, "SLASH_RIPSADDON2"), nil, "no second slash command")
     eq(ns.isRogue, true)
     eq(ns.Progress.PlayerRace(), "Human")
     eq(ns.RECOMMENDED_LEVELING_SPEC, "Combat")
@@ -153,14 +153,14 @@ test("login creates profile A/B with no spec; /frogue is the only slash command"
     eq(ns.RECOMMENDED_DUAL_SPEC.B, "Subtlety")
 end)
 
-test("/frogue opens the window", function()
-    if _G.ForeverRogueFrame then _G.ForeverRogueFrame:Hide() end
-    SlashCmdList.FOREVERROGUE("")
-    truthy(_G.ForeverRogueFrame and _G.ForeverRogueFrame:IsShown(), "window shown")
-    SlashCmdList.FOREVERROGUE("")
-    eq(_G.ForeverRogueFrame:IsShown(), false, "toggles closed")
-    SlashCmdList.FOREVERROGUE("pockets")
-    truthy(_G.ForeverRogueFrame:IsShown())
+test("/rip opens the window", function()
+    if _G.RipsAddonFrame then _G.RipsAddonFrame:Hide() end
+    SlashCmdList.RIPSADDON("")
+    truthy(_G.RipsAddonFrame and _G.RipsAddonFrame:IsShown(), "window shown")
+    SlashCmdList.RIPSADDON("")
+    eq(_G.RipsAddonFrame:IsShown(), false, "toggles closed")
+    SlashCmdList.RIPSADDON("pockets")
+    truthy(_G.RipsAddonFrame:IsShown())
 end)
 
 test("level 1, no talents, no spec: every screen renders and the picker recommends Combat", function()
@@ -187,7 +187,7 @@ test("DB.Init keeps saved values and fills defaults (no keys bound, 2,000-entry 
     eq(ch.pickLock.key, nil); eq(ch.poisonMH.key, nil); eq(ch.poisonOH.key, nil)
     eq(ch.pockets.cap, 2000, "brief default: 2,000 pickpockets")
     eq(ch.pockets.refillMinutes, 10)
-    ns.DB.Init(ForeverRogueDB, ForeverRogueCharDB)
+    ns.DB.Init(RipsAddonDB, RipsAddonCharDB)
 end)
 
 test("level 4 Human in Northshire (Rip): Home shows the Book Bag and Seek out SI:7; empty Pick Pocket log", function()
@@ -513,7 +513,7 @@ test("Pick Lock button: secure /cast + /use the next box you can open; disarmed 
     S.bagSlots = { [0] = { JUNK_W, JUNK_B } }
     S.bags[5060] = 1
     ns.RefreshBars()
-    local b = _G.ForeverRoguePickLockButton
+    local b = _G.RipsAddonPickLockButton
     truthy(b, "button exists")
     truthy(ns.RogueBar.Shown().picklock, "on the Rogue bar")
     eq(b:GetAttribute("type"), "macro")
@@ -537,7 +537,7 @@ test("Pick Lock button: secure /cast + /use the next box you can open; disarmed 
     eq(ns.RogueBar.KeyString("F"), nil, "Super/Meta combos refused")
     S.meta = false
     ns.RogueButtons.SetKey("picklock", "ALT-L")
-    eq(M.overrides["ALT-L"], "ForeverRoguePickLockButton:LeftButton")
+    eq(M.overrides["ALT-L"], "RipsAddonPickLockButton:LeftButton")
     ns.RogueButtons.SetKey("picklock", nil)
     S.combat = true
     ns.RogueButtons.SetKey("picklock", "G")
@@ -558,7 +558,7 @@ test("poison buttons: /use <poison> + /use 16|17, two temp effects on one weapon
     S.equipped[16], S.equipped[17] = "item:5001", "item:5002"
     ns.RefreshBars()
     eq(ns.Poisons.Unlocked(), true)
-    local mh, oh = _G.ForeverRoguePoisonMHButton, _G.ForeverRoguePoisonOHButton
+    local mh, oh = _G.RipsAddonPoisonMHButton, _G.RipsAddonPoisonOHButton
     truthy(ns.RogueBar.Shown().poisonmh and ns.RogueBar.Shown().poisonoh, "both buttons shown")
     eq(mh:GetAttribute("macrotext"), "/use Instant Poison II\n/use 16", "MH: best Instant rank (Icy Veins Combat: Instant MH)")
     eq(oh:GetAttribute("macrotext"), "/use Deadly Poison\n/use 17", "OH: Deadly (Icy Veins Combat)")
@@ -698,26 +698,26 @@ end)
 
 test("About names Rip and links the four sister addons", function()
     M.texts = {}
-    SlashCmdList.FOREVERROGUE("about")
+    SlashCmdList.RIPSADDON("about")
     truthy(textHas("Rip"), "Rip")
     truthy(textHas("Human Rogue of the Alliance"), "race and faction")
-    truthy(textHas("forever-rogue.myazerothlife.com"), "website link")
+    truthy(textHas("rips-addon.myazerothlife.com"), "website link")
     for _, n in ipairs({ "Andric's Addon", "Parzelle's Addon", "Tristan's Addon", "Tazu's Addon", "myazerothlife.com" }) do truthy(textHas(n), n) end
 end)
 
 test("slash commands", function()
     ns.DB.SwitchProfile("A")
-    SlashCmdList.FOREVERROGUE("spec sub")
+    SlashCmdList.RIPSADDON("spec sub")
     eq(ns.DB.ActiveSpec(), "Subtlety")
-    SlashCmdList.FOREVERROGUE("spec ass")
+    SlashCmdList.RIPSADDON("spec ass")
     eq(ns.DB.ActiveSpec(), "Assassination")
-    SlashCmdList.FOREVERROGUE("spec combat")
+    SlashCmdList.RIPSADDON("spec combat")
     eq(ns.DB.ActiveSpec(), "Combat")
-    SlashCmdList.FOREVERROGUE("profile")
+    SlashCmdList.RIPSADDON("profile")
     eq(ns.DB.ActiveId(), "B")
-    SlashCmdList.FOREVERROGUE("profile A")
+    SlashCmdList.RIPSADDON("profile A")
     for _, cmd in ipairs({ "gear", "pockets", "poisons", "boxes", "locks", "gold", "pvp", "bags", "weapons", "energy", "cooldowns",
-        "bar", "bar debug", "bar reset", "remind", "hud", "hud", "bogus", "" }) do SlashCmdList.FOREVERROGUE(cmd) end
+        "bar", "bar debug", "bar reset", "remind", "hud", "hud", "bogus", "" }) do SlashCmdList.RIPSADDON(cmd) end
 end)
 
 test("events: level up, combat, casts, loot, money, bank, zones", function()
@@ -863,10 +863,10 @@ test("minimap pins: researched spots near your level plus your own spots; hidden
     ns.MinimapPins.Refresh()
     eq(ns.MinimapPins.Update(), #all - 1, "own spots off")
     cfg.mine = true
-    SlashCmdList.FOREVERROGUE("pins")
-    eq(ns.Features.On("pocketPins"), false, "/frogue pins toggles off")
+    SlashCmdList.RIPSADDON("pins")
+    eq(ns.Features.On("pocketPins"), false, "/rip pins toggles off")
     eq(ns.MinimapPins.Update(), 0, "off -> no pins")
-    SlashCmdList.FOREVERROGUE("pins on")
+    SlashCmdList.RIPSADDON("pins on")
     eq(ns.Features.On("pocketPins"), true)
     M.texts = {}
     ns.UI.Open("pockets", "Best targets")
@@ -956,7 +956,7 @@ end
 test("Settings > Features: every feature has a switch, all on by default", function()
     eq(#F.LIST, 14, "14 features")
     local _, fresh = ns.DB.Init({}, {})
-    ns.DB.Init(ForeverRogueDB, ForeverRogueCharDB)
+    ns.DB.Init(RipsAddonDB, RipsAddonCharDB)
     M.texts = {}
     ns.UI.Open("settings", "Features")
     for _, d in ipairs(F.LIST) do
@@ -973,7 +973,7 @@ end)
 local CHECKS = {
     hud = function(on)
         ns.Hud.Refresh()
-        eq(_G.ForeverRogueHud:IsShown(), on, "HUD shown")
+        eq(_G.RipsAddonHud:IsShown(), on, "HUD shown")
         eq(registered("UNIT_POWER_UPDATE"), on, "UNIT_POWER_UPDATE")
         eq(registered("PLAYER_TARGET_CHANGED"), on, "PLAYER_TARGET_CHANGED")
     end,
@@ -1051,7 +1051,7 @@ local CHECKS = {
         if not on then eq(#ns.Bags.Scan(true), 0, "no bag scan while off") end
     end,
     minimap = function(on)
-        local b = _G.ForeverRogueMinimapButton
+        local b = _G.RipsAddonMinimapButton
         if b then eq(b:IsShown(), on, "minimap button") else eq(on, false, "button exists when on") end
     end,
 }
@@ -1086,7 +1086,7 @@ test("everything off: no feature events, no frames, no tickers, no reminders; ev
     ns.Hud.Refresh()
     eq(next(ns.RogueBar.Shown()), nil, "Rogue bar empty")
     eq(next(ns.SuppliesBar.Shown()), nil, "supplies bar empty")
-    eq(_G.ForeverRogueHud:IsShown(), false, "HUD hidden")
+    eq(_G.RipsAddonHud:IsShown(), false, "HUD hidden")
     local h = ns.MinimapPins.Holder()
     if h then eq(h:GetScript("OnUpdate"), nil, "pins OnUpdate removed") end
     -- tickers that are still running belong to nothing
@@ -1111,7 +1111,7 @@ test("everything off: no feature events, no frames, no tickers, no reminders; ev
 end)
 
 test("login with every feature off: loads, registers only core events", function()
-    for _, d in ipairs(F.LIST) do ForeverRogueCharDB.features[d.key] = false end
+    for _, d in ipairs(F.LIST) do RipsAddonCharDB.features[d.key] = false end
     M.Fire("PLAYER_LOGIN")
     M.RunTimers()
     for _, d in ipairs(F.LIST) do eq(F.On(d.key), false, d.key) end
@@ -1183,7 +1183,7 @@ test("saved variables v0.1 -> v0.2: switches carried over, Pick Pocket log and l
     -- running it again changes nothing
     ns.DB.Migrate(a2, c2)
     eq(c2.features.hud, false)
-    ns.DB.Init(ForeverRogueDB, ForeverRogueCharDB)
+    ns.DB.Init(RipsAddonDB, RipsAddonCharDB)
 end)
 
 test("supplies: classify, best pick per kind, exact-stack macros, stones per hand", function()
@@ -1221,7 +1221,7 @@ test("supplies: classify, best pick per kind, exact-stack macros, stones per han
     eq(ns.SuppliesBar.Actions("food", picks.food), nil, "nothing to use: disarmed")
     -- on the bar: secure attributes out of combat; frozen in combat
     ns.SuppliesBar.Refresh()
-    local hb = _G.ForeverRogueSupply_health
+    local hb = _G.RipsAddonSupply_health
     eq(hb:GetAttribute("type"), "macro")
     eq(hb:GetAttribute("macrotext1"), "/use 0 2")
     S.combat = true

@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "research" / "talents_rogue.json"
 BASE = "https://static.icy-veins.com/r2/icydb/wowf/talents"
 PAGE = "https://www.icy-veins.com/wow-forever/rogue-talent-calculator"
-UA = "ForeverRogue-DataBuild/0.1"
+UA = "RipsAddon-DataBuild/0.1"
 COLUMNS = 4  # the calculator lays each tree out as an 11 x 4 grid
 
 

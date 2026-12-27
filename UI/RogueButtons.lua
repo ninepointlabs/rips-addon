@@ -152,7 +152,7 @@ local function addDef(def)
 end
 
 addDef({
-    key = "picklock", order = 1, name = "ForeverRoguePickLockButton", cfg = "pickLock", label = "Pick Lock",
+    key = "picklock", order = 1, name = "RipsAddonPickLockButton", cfg = "pickLock", label = "Pick Lock",
     icon = "Interface\\Icons\\Spell_Nature_MoonKey",
     shouldShow = function() return ns.Features.On("pickLock") and knows("Pick Lock") end,
     view = function()
@@ -167,7 +167,7 @@ addDef({
 local function poisonDef(hand, order)
     local cfgKey = hand == "mh" and "poisonMH" or "poisonOH"
     addDef({
-        key = "poison" .. hand, order = order, name = hand == "mh" and "ForeverRoguePoisonMHButton" or "ForeverRoguePoisonOHButton",
+        key = "poison" .. hand, order = order, name = hand == "mh" and "RipsAddonPoisonMHButton" or "RipsAddonPoisonOHButton",
         cfg = cfgKey, label = ns.Poisons.HAND_LABEL[hand] .. " poison", icon = "Interface\\Icons\\Ability_Poisons",
         shouldShow = function()
             if not ns.Features.On("poisonButtons") or not ns.db.char[cfgKey].enabled then return false end
@@ -291,7 +291,7 @@ function Buttons.StartKeyCapture(key)
     Bar.CaptureKey(def.label:lower() .. " button", function(k) Buttons.SetKey(key, k) end)
 end
 
--- /frogue bar debug
+-- /rip bar debug
 function Buttons.Debug()
     Buttons.Build()
     ns.Print("Rogue bar debug:")

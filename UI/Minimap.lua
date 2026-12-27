@@ -19,7 +19,7 @@ function UI.MinimapButton()
         return btn
     end
     if not on then return nil end
-    btn = CreateFrame("Button", "ForeverRogueMinimapButton", Minimap)
+    btn = CreateFrame("Button", "RipsAddonMinimapButton", Minimap)
     btn:SetSize(32, 32)
     btn:SetFrameStrata("MEDIUM")
     btn:SetFrameLevel(8)
@@ -77,7 +77,7 @@ function UI.UpdateMinimap()
 end
 
 -- Addon compartment (TOC: AddonCompartmentFunc).
-function ForeverRogue_OnCompartmentClick()
+function RipsAddon_OnCompartmentClick()
     if ns.disabled then return end
     UI.Toggle()
 end
@@ -92,8 +92,8 @@ function UI.RegisterSettings()
     local text = UI.Text(panel, 12)
     text:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -10)
     text:SetWidth(560)
-    text:SetText("The do-everything Rogue companion for WoW Forever: Pick Pocket log, poisons, locks, gear and leveling. Type /frogue.")
-    local b = UI.Button(panel, "Open Forever Rogue", 180, 26, function()
+    text:SetText("The do-everything Rogue companion for WoW Forever: Pick Pocket log, poisons, locks, gear and leveling. Type /rip.")
+    local b = UI.Button(panel, "Open Rip's Addon", 180, 26, function()
         if SettingsPanel and SettingsPanel:IsShown() then HideUIPanel(SettingsPanel) end
         UI.Open("options")
     end)

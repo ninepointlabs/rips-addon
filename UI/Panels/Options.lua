@@ -146,7 +146,7 @@ S.Features = function(L, c)
         { label = "All on", onClick = function() ns.Features.SetAll(true) UI.Refresh() end },
         { label = "All off", onClick = function() ns.Features.SetAll(false) UI.Refresh() end },
     })
-    L:Text(dim("Keys: none by default; pick keys your desktop doesn't use (Super/Meta combos are never offered). Slash: /frogue · /frogue spec ass|combat|sub · /frogue hud · /frogue pins · /frogue bar [reset|debug] · /frogue remind"), { size = 12 })
+    L:Text(dim("Keys: none by default; pick keys your desktop doesn't use (Super/Meta combos are never offered). Slash: /rip · /rip spec ass|combat|sub · /rip hud · /rip pins · /rip bar [reset|debug] · /rip remind"), { size = 12 })
 end
 
 S.Specs = function(L, c)
@@ -190,7 +190,7 @@ S.About = function(L, c)
         sub = "Human Rogue of the Alliance, on the CAMWOWUS2Realm1PvE realm (Normal). Rip is the test character and the default persona in these pages." })
     L:Text(UI.Hex(UI.C.dim) .. "If your pockets feel lighter in Northshire Valley, say hello.|r", { size = 12 })
     L:Label("Links")
-    L:Link("Website", "https://forever-rogue.myazerothlife.com")
+    L:Link("Website", "https://rips-addon.myazerothlife.com")
     L:Label("Sister addons")
     L:Link("Andric's Addon (Priest)", "https://andricsaddon.myazerothlife.com")
     L:Link("Parzelle's Addon (Mage)", "https://parzelles-addon.myazerothlife.com")
@@ -201,7 +201,7 @@ S.About = function(L, c)
     L:Row({ title = "Made by Nine Point Labs", sub = "Free and open source, MIT licence." })
     L:Row({ title = "Information from Blizzard, Icy Veins, Wowhead, wowfdb and endgametools", sub = "Credited per fact: see About the data, or the Sources & notes link on each screen. Single-source fan-site facts are marked unconfirmed." })
     L:Row({ title = "Community pickpocket data: GoldScout (wowgoldscout.com)", sub = "Crowdsourced by GoldScout addon users; shown with sample sizes and marked unconfirmed." })
-    L:Text(UI.Hex(UI.C.dim) .. "Forever Rogue is an unofficial fan project, not affiliated with or endorsed by Blizzard Entertainment. World of Warcraft and Warcraft are trademarks of Blizzard Entertainment, Inc.|r", { size = 11 })
+    L:Text(UI.Hex(UI.C.dim) .. "Rip's Addon is an unofficial fan project, not affiliated with or endorsed by Blizzard Entertainment. World of Warcraft and Warcraft are trademarks of Blizzard Entertainment, Inc.|r", { size = 11 })
 end
 
 UI.RegisterPanel({

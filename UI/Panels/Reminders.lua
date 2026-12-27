@@ -70,7 +70,7 @@ UI.SettingsSections.Reminders = function(L, c)
         local chip = r.ok and { text = "OK", kind = "good" } or { text = r.id == "classQuest" and "Open" or "Missing", kind = "warn" }
         L:Row({ chip = chip, title = r.label, sub = r.detail })
     end
-    L:Text(UI.Hex(UI.C.dim) .. "Checked out of combat, not while dead or on a flight path; missing items pop up on screen (also /frogue remind). What to remind about: Settings > Features > Reminders.|r", { size = 12 })
+    L:Text(UI.Hex(UI.C.dim) .. "Checked out of combat, not while dead or on a flight path; missing items pop up on screen (also /rip remind). What to remind about: Settings > Features > Reminders.|r", { size = 12 })
     if cfg.classQuests then
         L:Label("Class quests")
         classQuests(L, c)

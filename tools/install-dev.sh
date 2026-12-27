@@ -7,11 +7,11 @@ set -euo pipefail
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 addons="${1:?usage: tools/install-dev.sh /path/to/AddOns}"
 [ -d "$addons" ] || { echo "AddOns folder not found: $addons" >&2; exit 1; }
-dest="$addons/ForeverRogue"
+dest="$addons/RipsAddon"
 mkdir -p "$dest"
 rsync -a --delete \
   --include='*.toc' --include='Core/***' --include='Data/***' --include='Modules/***' --include='UI/***' \
   --include='LICENSE' --exclude='*' \
   "$repo/" "$dest/"
 echo "Installed to: $dest"
-echo "In game: /reload, then /frogue"
+echo "In game: /reload, then /rip"

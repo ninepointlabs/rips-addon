@@ -1,15 +1,15 @@
 ## Interface: 16001
-## Title: Forever Rogue
+## Title: Rip's Addon
 ## Notes: What a Rogue uses while playing WoW Forever: poisons and charges, a Rogue bar (Pick Lock and poison buttons), a supplies bar, energy and combo points, reminders, the Pick Pocket log, boxes and Lockpicking. Every feature has its own switch.
 ## Author: Nine Point Labs
 ## Version: @project-version@
-## X-Website: https://github.com/ninepointlabs/forever-rogue
+## X-Website: https://github.com/ninepointlabs/rips-addon
 ## Category: Class
 ## IconTexture: Interface\Icons\Ability_Stealth
-## AddonCompartmentFunc: ForeverRogue_OnCompartmentClick
+## AddonCompartmentFunc: RipsAddon_OnCompartmentClick
 ## OptionalDeps: Auctionator
-## SavedVariables: ForeverRogueDB
-## SavedVariablesPerCharacter: ForeverRogueCharDB
+## SavedVariables: RipsAddonDB
+## SavedVariablesPerCharacter: RipsAddonCharDB
 
 Core\Init.lua
 Data\Meta.lua

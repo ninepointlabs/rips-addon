@@ -201,7 +201,7 @@ function UI.Search(text)
 end
 
 local function BuildSearch(parent)
-    local box = CreateFrame("EditBox", "ForeverRogueSearch", parent, "BackdropTemplate")
+    local box = CreateFrame("EditBox", "RipsAddonSearch", parent, "BackdropTemplate")
     box:SetSize(SIDE - 24, 30)
     box:SetPoint("TOPLEFT", 12, -12)
     UI.Backdrop(box, UI.C.card, UI.C.border)
@@ -389,7 +389,7 @@ end
 
 function UI.Build()
     if frame then return frame end
-    frame = CreateFrame("Frame", "ForeverRogueFrame", UIParent, "BackdropTemplate")
+    frame = CreateFrame("Frame", "RipsAddonFrame", UIParent, "BackdropTemplate")
     frame:SetSize(W, H)
     frame:SetPoint("CENTER")
     frame:SetFrameStrata("HIGH")
@@ -401,7 +401,7 @@ function UI.Build()
     frame:SetScript("OnDragStart", frame.StartMoving)
     frame:SetScript("OnDragStop", frame.StopMovingOrSizing)
     UI.Backdrop(frame, UI.C.bg, UI.C.border)
-    table.insert(UISpecialFrames, "ForeverRogueFrame")
+    table.insert(UISpecialFrames, "RipsAddonFrame")
     frame.views, frame.navButtons, frame.current = {}, {}, false
 
     -- Header

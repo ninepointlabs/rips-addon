@@ -14,7 +14,7 @@ local Bar = ns.RogueBar
 local SB = {}
 ns.SuppliesBar = SB
 
-local bar = Bar.New("ForeverRogueSuppliesBar", "supplies", "Supplies bar", { "CENTER", UIParent, "CENTER", -160, -280 })
+local bar = Bar.New("RipsAddonSuppliesBar", "supplies", "Supplies bar", { "CENTER", UIParent, "CENTER", -160, -280 })
 SB.bar = bar
 SB.buttons = {}
 SB.picks = {}
@@ -23,7 +23,7 @@ local function cfg() return ns.db.char.supplies end
 
 local function makeButton(kind, order)
     local cell = bar.Cell(kind, order)
-    local btn = CreateFrame("Button", "ForeverRogueSupply_" .. kind, cell, "SecureActionButtonTemplate, BackdropTemplate")
+    local btn = CreateFrame("Button", "RipsAddonSupply_" .. kind, cell, "SecureActionButtonTemplate, BackdropTemplate")
     Bar.Decorate(btn, cell, ns.Supplies.ICONS[kind])
     btn:RegisterForClicks("AnyUp", "AnyDown")
     btn:SetAttribute("useOnKeyDown", false)

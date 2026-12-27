@@ -79,7 +79,7 @@ end
 local function pinChecks(L)
     local cfg = ns.db.char.pocketPins
     L:Check("Show pickpocket spots on the minimap", ns.Features.On("pocketPins"), function(v) ns.Features.Set("pocketPins", v) end,
-        "Researched spots that have coordinates (near your level) and the spots where you picked pockets. Open world only. /frogue pins")
+        "Researched spots that have coordinates (near your level) and the spots where you picked pockets. Open world only. /rip pins")
     if ns.Features.On("pocketPins") then
         L:Check("  Researched spots (fan guides, GoldScout hotspots)", cfg.research, function(v) cfg.research = v ns.MinimapPins.Refresh() UI.Refresh() end)
         L:Check("  My own spots (from the log)", cfg.mine, function(v) cfg.mine = v ns.MinimapPins.Refresh() UI.Refresh() end)

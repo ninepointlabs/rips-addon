@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Forever Rogue change poller.
+"""Rip's Addon change poller.
 
 Addons cannot go online from inside WoW. This script runs on your PC (e.g. from
 a user systemd timer), polls the change feeds listed in research/data.json
@@ -12,7 +12,7 @@ showed them under "What's new" with an unread badge.
     python3 tools/rogue-changes-poller/poller.py --dry-run -v
 
 Standard library only. No credentials, no logins: only public RSS/Atom/JSON/pages.
-State (seen ids, page text baselines) lives in $XDG_STATE_HOME/forever-rogue/.
+State (seen ids, page text baselines) lives in $XDG_STATE_HOME/rips-addon/.
 """
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 DATA_JSON = REPO / "research" / "data.json"
 DEFAULT_OUTPUT = REPO / "research" / "changes" / "Changes.lua"
-USER_AGENT = "ForeverRogue-ChangePoller/0.1"
+USER_AGENT = "RipsAddon-ChangePoller/0.1"
 MAX_ITEMS = 200
 TIMEOUT = 20
 
@@ -163,7 +163,7 @@ def item_id(source: str, link: str, title: str) -> str:
 # ------------------------------------------------------------------- state ----
 def state_dir() -> Path:
     base = os.environ.get("XDG_STATE_HOME") or os.path.expanduser("~/.local/state")
-    return Path(base) / "forever-rogue"
+    return Path(base) / "rips-addon"
 
 
 def load_state(path: Path) -> dict:
@@ -339,7 +339,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--output", action="append", help="Changes.lua path (repeatable). Default: <repo>/research/changes/Changes.lua")
     ap.add_argument("--data", default=str(DATA_JSON), help="research data.json with change_sources")
-    ap.add_argument("--state", help="state file (default $XDG_STATE_HOME/forever-rogue/poller.json)")
+    ap.add_argument("--state", help="state file (default $XDG_STATE_HOME/rips-addon/poller.json)")
     ap.add_argument("--dry-run", action="store_true", help="print the Lua instead of writing; don't save state")
     ap.add_argument("-v", "--verbose", action="store_true")
     return run(ap.parse_args(argv))

@@ -110,7 +110,7 @@ local function NewBar(frameName, dbKey, title, defaultPoint)
 end
 Bar.New = NewBar
 
-local main = NewBar("ForeverRogueBar", "rogueBar", "Rogue bar", { "CENTER", UIParent, "CENTER", -160, -190 })
+local main = NewBar("RipsAddonBar", "rogueBar", "Rogue bar", { "CENTER", UIParent, "CENTER", -160, -190 })
 Bar.main = main
 Bar.Holder, Bar.Place, Bar.ResetPosition, Bar.Cell, Bar.Layout, Bar.Shown = main.Holder, main.Place, main.ResetPosition, main.Cell, main.Layout, main.Shown
 
@@ -182,7 +182,7 @@ local capture
 function Bar.CaptureKey(what, onKey)
     if InCombatLockdown() then ns.Print("Can't change key bindings in combat.") return end
     if not capture then
-        capture = CreateFrame("Frame", "ForeverRogueKeyCapture", UIParent, "BackdropTemplate")
+        capture = CreateFrame("Frame", "RipsAddonKeyCapture", UIParent, "BackdropTemplate")
         capture:SetSize(380, 96)
         capture:SetPoint("CENTER", 0, 120)
         capture:SetFrameStrata("FULLSCREEN_DIALOG")

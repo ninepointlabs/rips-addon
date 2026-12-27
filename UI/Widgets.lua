@@ -113,7 +113,7 @@ UI.CHIP = CHIP
 
 -- Copyable URL popup (addons cannot open a browser).
 StaticPopupDialogs["TAZUS_ADDON_COPY_URL"] = {
-    text = "Forever Rogue: press Ctrl+C to copy this link.",
+    text = "Rip's Addon: press Ctrl+C to copy this link.",
     button1 = CLOSE or "Close",
     hasEditBox = true,
     editBoxWidth = 380,
@@ -653,7 +653,7 @@ end
 local notesFrame
 function UI.ShowNotes(title, notes)
     if not notesFrame then
-        local f = CreateFrame("Frame", "ForeverRogueNotes", UIParent, "BackdropTemplate")
+        local f = CreateFrame("Frame", "RipsAddonNotes", UIParent, "BackdropTemplate")
         f:SetSize(560, 420)
         f:SetPoint("CENTER")
         f:SetFrameStrata("DIALOG")
@@ -675,7 +675,7 @@ function UI.ShowNotes(title, notes)
         f.content:SetSize(500, 1)
         f.scroll:SetScrollChild(f.content)
         f.layout = UI.NewLayout(f.content, 500)
-        table.insert(UISpecialFrames, "ForeverRogueNotes")
+        table.insert(UISpecialFrames, "RipsAddonNotes")
         notesFrame = f
     end
     local f = notesFrame

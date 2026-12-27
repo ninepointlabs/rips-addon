@@ -100,6 +100,6 @@ UI.RegisterPanel({
             end
         end
         L:Buttons({ { label = "Features", onClick = function() UI.Select("settings", "Features") end } })
-        L:Note("Forever Rogue keeps to what a Rogue uses while playing. Guides (gear lists, talents, leveling, PvP, Learn the Rogue) are on the website. Every feature has its own switch in Settings > Features.")
+        L:Note("Rip's Addon keeps to what a Rogue uses while playing. Guides (gear lists, talents, leveling, PvP, Learn the Rogue) are on the website. Every feature has its own switch in Settings > Features.")
     end,
 })

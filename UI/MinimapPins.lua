@@ -30,7 +30,7 @@ local function pin(i)
         if s.spot.sub and s.spot.sub ~= "" then GameTooltip:AddLine(s.spot.sub, 0.9, 0.9, 0.9, true) end
         GameTooltip:AddLine(s.spot.kind == "mine" and "From your Pick Pocket log." or "From the research (fan guide / GoldScout community data; unconfirmed).", 0.6, 0.6, 0.6, true)
         if s.dist then GameTooltip:AddLine(("%d yards away"):format(s.dist), 0.6, 0.6, 0.6) end
-        GameTooltip:AddLine(ns.TITLE .. " · /frogue pins to turn off", 0.5, 0.5, 0.5)
+        GameTooltip:AddLine(ns.TITLE .. " · /rip pins to turn off", 0.5, 0.5, 0.5)
         GameTooltip:Show()
     end)
     p:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -115,7 +115,7 @@ function MP.Refresh()
     local on = ns.Features.On("pocketPins")
     if not holder then
         if not on then return 0 end
-        holder = CreateFrame("Frame", "ForeverRoguePinHolder", Minimap)
+        holder = CreateFrame("Frame", "RipsAddonPinHolder", Minimap)
         holder:SetAllPoints(Minimap)
         holder:SetFrameLevel((Minimap.GetFrameLevel and Minimap:GetFrameLevel() or 1) + 5)
     end

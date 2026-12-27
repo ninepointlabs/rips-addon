@@ -17,7 +17,7 @@ python3 tools/rogue-changes-poller/poller.py --dry-run -v      # print only, don
 ```
 
 State (seen items, page-text baselines) lives in
-`$XDG_STATE_HOME/forever-rogue/poller.json` (default `~/.local/state/…`).
+`$XDG_STATE_HOME/rips-addon/poller.json` (default `~/.local/state/…`).
 "Page" sources (e.g. the Blizzard hotfix article that's updated in place) record
 a baseline on the first run and report new Rogue-related lines after that.
 
@@ -25,12 +25,12 @@ a baseline on the first run and report new Rogue-related lines after that.
 
 ```sh
 mkdir -p ~/.config/systemd/user
-cp tools/rogue-changes-poller/systemd/forever-rogue-poller.{service,timer} ~/.config/systemd/user/
+cp tools/rogue-changes-poller/systemd/rips-addon-poller.{service,timer} ~/.config/systemd/user/
 # edit the paths in the .service if your repo/WoW install differ
 systemctl --user daemon-reload
-systemctl --user start forever-rogue-poller.service     # one test run
-journalctl --user -u forever-rogue-poller -n 20
-systemctl --user enable --now forever-rogue-poller.timer # only when you want it scheduled
+systemctl --user start rips-addon-poller.service     # one test run
+journalctl --user -u rips-addon-poller -n 20
+systemctl --user enable --now rips-addon-poller.timer # only when you want it scheduled
 ```
 
 The output stays in the repo; nothing is written into the WoW AddOns folder.

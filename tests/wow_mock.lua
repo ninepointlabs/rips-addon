@@ -412,10 +412,10 @@ G.IsUsableSpell = function() return false end
 
 local OPTIONAL = {
     issecretvalue = true, WOW_PROJECT_CAMELOT = true, AuraUtil = true, GetSpellInfo = true, strtrim = true,
-    ForeverRogueDB = true, ForeverRogueCharDB = true, ForeverRogueFrame = true, ForeverRogueHud = true,
-    ForeverRogueMinimapButton = true, SLASH_FOREVERROGUE1 = true, SLASH_FOREVERROGUE2 = true,
-    ForeverRogue_OnCompartmentClick = true, OpenWorldMap = true, Auctionator = true, GetComboPoints = true,
-    GetZoneText = true, IsIndoors = true, GetPlayerFacing = true, ForeverRoguePinHolder = true, UnitIsPVP = true, UnitPVPRank = true, GetPVPRankInfo = true, GetPVPRankProgress = true,
+    RipsAddonDB = true, RipsAddonCharDB = true, RipsAddonFrame = true, RipsAddonHud = true,
+    RipsAddonMinimapButton = true, SLASH_RIPSADDON1 = true, SLASH_RIPSADDON2 = true,
+    RipsAddon_OnCompartmentClick = true, OpenWorldMap = true, Auctionator = true, GetComboPoints = true,
+    GetZoneText = true, IsIndoors = true, GetPlayerFacing = true, RipsAddonPinHolder = true, UnitIsPVP = true, UnitPVPRank = true, GetPVPRankInfo = true, GetPVPRankProgress = true,
     GetPVPSessionStats = true, GetPVPLifetimeStats = true, GetZonePVPInfo = true, C_CurrencyInfo = true,
 }
 
@@ -437,7 +437,7 @@ function M.LoadAddon(tocPath, root)
         if not line:match("^##") and line:match("%S") then
             local path = root .. "/" .. line:gsub("\\", "/"):gsub("%s+$", "")
             local chunk = assert(loadfile(path))
-            chunk("ForeverRogue", ns)
+            chunk("RipsAddon", ns)
         end
     end
     return ns
