@@ -14,19 +14,32 @@ local _, ns = ...
 local Sup = {}
 ns.Supplies = Sup
 
-Sup.KINDS = { "health", "food", "buffFood", "bandage", "tea", "stone" }
-Sup.LABELS = { health = "Healing Potion", food = "Food", buffFood = "Buff Food", bandage = "Bandage", tea = "Thistle Tea", stone = "Stone" }
+Sup.KINDS = { "health", "food", "buffFood", "healthstone", "bandage", "tea", "scroll", "elixir", "stone" }
+Sup.LABELS = {
+    health = "Healing Potion", food = "Food", buffFood = "Buff Food", healthstone = "Healthstone",
+    bandage = "Bandage", tea = "Thistle Tea", scroll = "Scroll", elixir = "Elixir", stone = "Stone",
+}
 Sup.ICONS = {
     health = "Interface\\Icons\\INV_Potion_51", food = "Interface\\Icons\\INV_Misc_Food_15",
-    buffFood = "Interface\\Icons\\INV_Misc_Food_65", bandage = "Interface\\Icons\\INV_Misc_Bandage_15",
-    tea = "Interface\\Icons\\INV_Drink_Milk_05", stone = "Interface\\Icons\\INV_Stone_SharpeningStone_01",
+    buffFood = "Interface\\Icons\\INV_Misc_Food_65", healthstone = "Interface\\Icons\\INV_Stone_04",
+    bandage = "Interface\\Icons\\INV_Misc_Bandage_15", tea = "Interface\\Icons\\INV_Drink_Milk_05",
+    scroll = "Interface\\Icons\\INV_Scroll_07", elixir = "Interface\\Icons\\INV_Potion_45",
+    stone = "Interface\\Icons\\INV_Stone_SharpeningStone_01",
 }
 
 -- id -> tier (higher = stronger). Classic IDs.
 Sup.KNOWN = {
     health = { [118] = 1, [858] = 2, [4596] = 2, [929] = 3, [1710] = 4, [3928] = 5, [18839] = 5, [13446] = 6 },
+    healthstone = {
+        [5512] = 1, [19004] = 1, [19005] = 1, [5511] = 2, [19006] = 2, [19007] = 2, [5509] = 3, [19008] = 3,
+        [19009] = 3, [5510] = 4, [19010] = 4, [19011] = 4, [9421] = 5, [19012] = 5, [19013] = 5,
+    },
     bandage = { [1251] = 1, [2581] = 2, [3530] = 3, [3531] = 4, [6450] = 5, [6451] = 6, [8544] = 7, [8545] = 8, [14529] = 9, [14530] = 10 },
     tea = { [7676] = 1 },
+    scroll = {
+        [955] = 1, [2290] = 2, [4419] = 3, [10308] = 4, [1180] = 1, [1711] = 2, [4422] = 3, [10307] = 4,
+        [1181] = 1, [1712] = 2, [4424] = 3, [10306] = 4, [3013] = 1, [1478] = 2, [4421] = 3, [10305] = 4,
+    },
 }
 -- Stones: kind "sharp" (bladed: daggers, swords, axes) or "blunt" (maces).
 Sup.STONES = {
@@ -63,8 +76,10 @@ function Sup.Classify(info)
     end
     if wellFed then return "buffFood" end
     if food then return "food" end
-    if heal and not name:find("Healthstone", 1, true) then return "health" end
+    if heal then return name:find("Healthstone", 1, true) and "healthstone" or "health" end
     if bandage then return "bandage" end
+    if name:find("^Scroll of ") then return "scroll" end
+    if name:find("Elixir", 1, true) or name:find("Flask", 1, true) then return "elixir" end
     if name:find("Sharpening Stone", 1, true) or name:find("Weightstone", 1, true) then return "stone" end
     return nil
 end
@@ -84,19 +99,22 @@ function Sup.Amount(lines)
     return best
 end
 
--- a better than b? (tier, then required level, then amount, then smaller stack first)
-function Sup.Better(a, b)
+-- a better than b? (tier, then required level, then amount, then stack size)
+function Sup.Better(a, b, smartStacks)
     if (a.tier or 0) ~= (b.tier or 0) then return (a.tier or 0) > (b.tier or 0) end
     if (a.minLevel or 0) ~= (b.minLevel or 0) then return (a.minLevel or 0) > (b.minLevel or 0) end
     if (a.amount or 0) ~= (b.amount or 0) then return (a.amount or 0) > (b.amount or 0) end
-    if (a.count or 0) ~= (b.count or 0) then return (a.count or 0) < (b.count or 0) end
+    if (a.count or 0) ~= (b.count or 0) then
+        if smartStacks == false then return (a.count or 0) > (b.count or 0) end
+        return (a.count or 0) < (b.count or 0) -- finish the smaller stack first
+    end
     return (a.bag * 100 + a.slot) < (b.bag * 100 + b.slot)
 end
 
-function Sup.BestOf(list, level, filter)
+function Sup.BestOf(list, level, filter, smartStacks)
     local best
     for _, e in ipairs(list or {}) do
-        if (not level or not e.minLevel or e.minLevel <= level) and (not filter or filter(e)) and (not best or Sup.Better(e, best)) then
+        if (not level or not e.minLevel or e.minLevel <= level) and (not filter or filter(e)) and (not best or Sup.Better(e, best, smartStacks)) then
             best = e
         end
     end
@@ -143,6 +161,7 @@ local function itemInfo(id, link, name)
 end
 
 -- Scan the bags: { byKind = { kind = { entries } } }.
+local lastScan = { byKind = {} }
 function Sup.Scan()
     local byKind = {}
     for _, k in ipairs(Sup.KINDS) do byKind[k] = {} end
@@ -155,29 +174,36 @@ function Sup.Scan()
             end
         end
     end)
-    return { byKind = byKind }
+    lastScan = { byKind = byKind }
+    return lastScan
 end
 
-function Sup.Count(list)
+function Sup.Last() return lastScan end
+
+function Sup.Count(listOrKind)
+    local list = type(listOrKind) == "string" and (lastScan.byKind[listOrKind] or {}) or listOrKind
     local n = 0
     for _, e in ipairs(list or {}) do n = n + (e.count or 1) end
     return n
 end
 
--- Picks for the bar: kind -> { entry, count, [stone = { mh = entry, oh = entry }] }.
-function Sup.Picks(scan, level)
+-- Picks for the bar: kind -> { entry, count, [mh, oh] }.
+function Sup.Picks(scan, level, smartStacks)
     scan = scan or Sup.Scan()
     level = level or UnitLevel("player")
+    if smartStacks == nil then
+        smartStacks = not (ns.db and ns.db.char and ns.db.char.supplies and ns.db.char.supplies.smartStacks == false)
+    end
     local out = {}
     for _, kind in ipairs(Sup.KINDS) do
         local list = scan.byKind[kind]
         local p = { count = Sup.Count(list) }
         if kind == "stone" then
-            p.mh = Sup.BestOf(list, level, function(e) local w = Sup.WeaponKind(16) return not w or w == e.stone end)
-            p.oh = Sup.BestOf(list, level, function(e) local w = Sup.WeaponKind(17) return not w or w == e.stone end)
+            p.mh = Sup.BestOf(list, level, function(e) local w = Sup.WeaponKind(16) return not w or w == e.stone end, smartStacks)
+            p.oh = Sup.BestOf(list, level, function(e) local w = Sup.WeaponKind(17) return not w or w == e.stone end, smartStacks)
             p.entry = p.mh or p.oh
         else
-            p.entry = Sup.BestOf(list, level)
+            p.entry = Sup.BestOf(list, level, nil, smartStacks)
         end
         out[kind] = p
     end

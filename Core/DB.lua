@@ -96,8 +96,15 @@ DB.charDefaults = {
     -- sourced coordinates and your own logged spots. /rip pins.
     pocketPins = { research = true, mine = true },
     rogueBar = { point = nil },
-    -- Supplies bar (UI/SuppliesBar.lua): which kinds to show, position.
-    supplies = { point = nil, show = { health = true, food = true, buffFood = true, bandage = true, tea = true, stone = true } },
+    -- Supplies bar (UI/SuppliesBar.lua): compact, collapsible consumable bar.
+    supplies = {
+        locked = true, vertical = false, collapsed = false, scale = 1, point = nil,
+        keepEmpty = false, smartStacks = true,
+        show = {
+            health = true, food = true, buffFood = true, healthstone = true,
+            bandage = true, tea = true, scroll = true, elixir = true, stone = true,
+        },
+    },
     window = { tab = "home" },
     lastLevel = nil,
 }

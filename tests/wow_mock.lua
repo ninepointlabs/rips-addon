@@ -413,7 +413,7 @@ G.IsUsableSpell = function() return false end
 local OPTIONAL = {
     issecretvalue = true, WOW_PROJECT_CAMELOT = true, AuraUtil = true, GetSpellInfo = true, strtrim = true,
     RipsAddonDB = true, RipsAddonCharDB = true, RipsAddonFrame = true, RipsAddonHud = true,
-    RipsAddonMinimapButton = true, SLASH_RIPSADDON1 = true, SLASH_RIPSADDON2 = true,
+    RipsAddonMinimapButton = true, RipsAddonSuppliesBar = true, SLASH_RIPSADDON1 = true, SLASH_RIPSADDON2 = true,
     RipsAddon_OnCompartmentClick = true, OpenWorldMap = true, Auctionator = true, GetComboPoints = true,
     GetZoneText = true, IsIndoors = true, GetPlayerFacing = true, RipsAddonPinHolder = true, UnitIsPVP = true, UnitPVPRank = true, GetPVPRankInfo = true, GetPVPRankProgress = true,
     GetPVPSessionStats = true, GetPVPLifetimeStats = true, GetZonePVPInfo = true, C_CurrencyInfo = true,

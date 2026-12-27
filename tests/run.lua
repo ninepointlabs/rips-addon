@@ -997,8 +997,7 @@ local CHECKS = {
     end,
     supplies = function(on)
         ns.RefreshBars()
-        eq(ns.SuppliesBar.Shown().health == true, on, "supplies bar")
-        eq(ns.SuppliesBar.bar.holder == nil and false or ns.SuppliesBar.bar.holder:IsShown(), on, "supplies holder")
+        eq(_G.RipsAddonSuppliesBar ~= nil and _G.RipsAddonSuppliesBar:IsShown() == true, on, "supplies bar frame")
     end,
     reminders = function(on)
         eq(#ns.Reminders.Evaluate() > 0, on, "reminders evaluated")
@@ -1192,6 +1191,9 @@ test("supplies: classify, best pick per kind, exact-stack macros, stones per han
     eq(Sup.Classify({ id = 7676, name = "Thistle Tea" }), "tea")
     eq(Sup.Classify({ id = 2862, name = "Rough Sharpening Stone" }), "stone")
     eq(Sup.Classify({ id = 1251, name = "Linen Bandage" }), "bandage")
+    eq(Sup.Classify({ id = 5512, name = "Minor Healthstone" }), "healthstone")
+    eq(Sup.Classify({ id = 955, name = "Scroll of Intellect" }), "scroll")
+    eq(Sup.Classify({ id = 99006, name = "Elixir of Agility", classID = 0, lines = { "Elixir of Agility" } }), "elixir")
     eq(Sup.Classify({ id = 99001, name = "Haunch", classID = 0, lines = { "Haunch", "Use: Restores 61 health over 18 sec. Must remain seated while eating." } }), "food")
     eq(Sup.Classify({ id = 99002, name = "Stew", classID = 0, lines = { "Stew", "Use: Restores 552 health over 21 sec. If you spend at least 10 seconds eating you will become well fed." } }), "buffFood")
     eq(Sup.Classify({ id = 99003, name = "Water", classID = 0, lines = { "Water", "Use: Restores 151 mana over 21 sec." } }), nil, "no drink: rogues use none")
@@ -1232,6 +1234,26 @@ test("supplies: classify, best pick per kind, exact-stack macros, stones per han
     S.combat = false
     ns.SuppliesBar.Refresh()
     eq(hb:GetAttribute("macrotext1"), "/use 0 1", "re-aimed after combat")
+    -- Collapsible bar options: empty kinds hidden by default, show filter, keepEmpty, collapse
+    local sc = ns.db.char.supplies
+    eq(ns.SuppliesBar.Shown().health, true, "health shown when carried")
+    eq(ns.SuppliesBar.Shown().food, nil, "empty kind hidden when keepEmpty is false")
+    sc.keepEmpty = true
+    ns.SuppliesBar.Refresh()
+    eq(ns.SuppliesBar.Shown().food, true, "empty kind shown when keepEmpty is true")
+    sc.show.food = false
+    ns.SuppliesBar.Refresh()
+    eq(ns.SuppliesBar.Shown().food, nil, "hidden kind stays hidden even with keepEmpty")
+    sc.collapsed = true
+    ns.SuppliesBar.Refresh()
+    eq(ns.SuppliesBar.Shown().health, nil, "collapsed hides all buttons")
+    eq(_G.RipsAddonSuppliesBar:IsShown(), true, "collapsed bar frame stays shown with toggle tab")
+    sc.collapsed, sc.keepEmpty, sc.show.food = false, false, true
+    -- vertical & scale
+    sc.vertical, sc.scale = true, 1.2
+    ns.SuppliesBar.Refresh()
+    eq(ns.SuppliesBar.Shown().health, true)
+    sc.vertical, sc.scale = false, 1
     for _, m in ipairs(M.macros) do error("no macros may be created: " .. m.name) end
     S.bagSlots, S.bagStacks = {}, nil
     S.equipped[16], S.equipped[17] = nil, nil

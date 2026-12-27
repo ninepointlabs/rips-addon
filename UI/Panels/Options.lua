@@ -75,15 +75,31 @@ end
 
 OPTIONS.supplies = function(L)
     local sc = ns.db.char.supplies
-    for _, kind in ipairs(ns.Supplies.KINDS) do
-        L:Check("  " .. ns.Supplies.LABELS[kind], sc.show[kind] ~= false, function(v)
-            if InCombatLockdown() then ns.Print("Out of combat only.") return end
+    local function sbRefresh()
+        if InCombatLockdown() then ns.Print("Changes apply when combat ends.") end
+        ns.SuppliesBar.Refresh()
+    end
+    L:Check("  Locked", sc.locked, function(v) sc.locked = v end, "Unlock to drag the bar.")
+    L:Check("  Vertical", sc.vertical, function(v) sc.vertical = v sbRefresh() end)
+    L:Check("  Keep empty kinds (greyed out)", sc.keepEmpty, function(v) sc.keepEmpty = v sbRefresh() end)
+    L:Check("  Use the smallest stack first", sc.smartStacks, function(v) sc.smartStacks = v sbRefresh() end,
+        "When two stacks are equally good, finish the small one first so your bags stay tidy.")
+    L:Columns({ 0.5, 0.5 })
+    local half = math.ceil(#ns.Supplies.KINDS / 2)
+    for i, kind in ipairs(ns.Supplies.KINDS) do
+        if i == half + 1 then L:NextColumn() end
+        L:Check("  " .. ns.Supplies.LABELS[kind] .. dim(" (" .. ns.Supplies.Count(kind) .. ")"), sc.show[kind] ~= false, function(v)
             sc.show[kind] = v
-            ns.RefreshBars()
+            sbRefresh()
             UI.Refresh()
         end)
     end
-    L:Buttons({ { label = "Reset bar position", onClick = function() if not InCombatLockdown() then ns.SuppliesBar.ResetPosition() end end } })
+    L:EndColumns()
+    L:Buttons({
+        { label = "Size " .. math.floor((sc.scale or 1) * 100) .. "%", onClick = cycle(sc, "scale", { 0.8, 1, 1.2, 1.5 }, sbRefresh) },
+        { label = "Rescan bags", onClick = function() ns.Supplies.Scan() sbRefresh() UI.Refresh() end },
+        { label = "Reset bar position", onClick = function() if not InCombatLockdown() then ns.SuppliesBar.ResetPosition() end end },
+    })
 end
 
 OPTIONS.reminders = function(L)
